@@ -5,6 +5,6 @@ console.log(
         level: 'info',
         time: new Date().toISOString(),
         msg: 'no migrations',
-        service: 'tailor-tex',
+        service: 'tailor-api-tex',
     }),
 )

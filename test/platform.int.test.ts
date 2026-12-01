@@ -81,7 +81,7 @@ describe('health, OpenAPI, metrics, errors', () => {
                 outcome: 'ok',
             }),
         ).toBeGreaterThanOrEqual(1)
-        expect(scrape).toMatch(/tailor_tex_slots\{state="active",service="tailor-tex"\} 0/)
+        expect(scrape).toMatch(/tailor_tex_slots\{state="active",service="tailor-api-tex"\} 0/)
     })
 
     it('answers unknown routes with the contract body', async () => {

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
-#   docker build --build-arg APP_VERSION=$(git rev-parse HEAD) -t tailor-tex .
+#   docker build --build-arg APP_VERSION=$(git rev-parse HEAD) -t tailor-api-tex .
 #   docker run --rm --read-only --tmpfs /tmp --user 10001:10001 -p 4000:3000 \
-#     -e INTERNAL_API_TOKEN=... tailor-tex
+#     -e INTERNAL_API_TOKEN=... tailor-api-tex
 # APP_VERSION is the only build arg: one image runs on stage and prod, the rest
 # is runtime env. The gitops api component runs `node dist/db/migrate.js`
 # from the same image before a rollout; here it only logs "no migrations".
@@ -56,7 +56,7 @@ RUN fc-cache -f \
 # /tmp (emptyDir): TeX's caches and config and one folder per build there.
 FROM tex AS runtime
 ARG APP_VERSION=dev
-LABEL org.opencontainers.image.title="tailor-tex" \
+LABEL org.opencontainers.image.title="tailor-api-tex" \
       org.opencontainers.image.version="${APP_VERSION}"
 ENV NODE_ENV=production \
     APP_VERSION=${APP_VERSION} \

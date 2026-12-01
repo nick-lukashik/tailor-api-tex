@@ -1,12 +1,12 @@
 # The service in its image, as in Kubernetes (read-only root, /tmp only, uid
 # 10001), for a machine without TeX Live: pnpm docker:up | docker:down.
 # INTERNAL_API_TOKEN comes from .env (pnpm env:local); the value there is local-only.
-name: tailor-tex
+name: tailor-api-tex
 
 services:
-    tailor-tex:
+    tailor-api-tex:
         build: .
-        image: tailor-tex:local
+        image: tailor-api-tex:local
         read_only: true
         tmpfs:
             - /tmp

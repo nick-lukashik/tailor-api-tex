@@ -1,6 +1,6 @@
 # AGENTS.md
 
-tailor-tex: internal NestJS service of Tailor that turns a `CvDocument` into a PDF with XeLaTeX ("Minimal violet", `templates/cv.tex`) and measures it with poppler. No database, no queue, no user auth: `POST /api/v1/cv/render` and `POST /api/v1/cv/measure` behind `INTERNAL_API_TOKEN`. Built from nest-starter (`.template-version`); the TeX code is ported from Atelier's atelier-tex. The human-facing description is `README.md`.
+tailor-api-tex: internal NestJS service of Tailor that turns a `CvDocument` into a PDF with XeLaTeX ("Minimal violet", `templates/cv.tex`) and measures it with poppler. No database, no queue, no user auth: `POST /api/v1/cv/render` and `POST /api/v1/cv/measure` behind `INTERNAL_API_TOKEN`. Built from nest-starter (`.template-version`); the TeX code is ported from Atelier's atelier-tex. The human-facing description is `README.md`.
 
 ## Commands
 

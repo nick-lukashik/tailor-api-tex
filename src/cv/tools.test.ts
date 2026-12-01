@@ -52,7 +52,7 @@ describe('SpawnToolRunner', () => {
     })
 
     it('reports a missing binary as a failed run', async () => {
-        const result = await runner.run('no-such-tool-tailor-tex', [], options)
+        const result = await runner.run('no-such-tool-tailor-api-tex', [], options)
         expect(result.code).toBeNull()
         expect(result.timedOut).toBe(false)
     })
