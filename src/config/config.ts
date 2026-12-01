@@ -3,7 +3,7 @@ import { registerAs } from '@nestjs/config'
 import { env } from './env.js'
 
 /** Service name: logs, metrics. */
-export const SERVICE_NAME = 'tailor-tex'
+export const SERVICE_NAME = 'tailor-api-tex'
 
 export const appConfig = registerAs('app', () => ({
     service: SERVICE_NAME,

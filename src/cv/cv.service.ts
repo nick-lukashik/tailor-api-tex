@@ -216,7 +216,7 @@ export class CvService implements OnModuleInit {
         const content = buildContent(request.document)
         const started = performance.now()
         const deadline = started + this.config.timeoutMs
-        const dir = await mkdtemp(join(this.config.workDir, 'tailor-tex-'))
+        const dir = await mkdtemp(join(this.config.workDir, 'tailor-api-tex-'))
         try {
             await writeFile(join(dir, 'cv.tex'), assets.source)
             await writeFile(join(dir, 'content.tex'), content.tex)

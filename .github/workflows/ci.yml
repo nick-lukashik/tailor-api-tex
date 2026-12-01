@@ -1,7 +1,7 @@
 name: ci
 
 # The org reusable workflows (nick-lukashik/.github, docs/ci.md): pnpm verify
-# and the image, then the gitops deploy PR. No service containers: tailor-tex
+# and the image, then the gitops deploy PR. No service containers: tailor-api-tex
 # has no database. The runner has no xelatex, so the TeX tests skip there; the
 # image build runs xelatex -version and pdftotext -v.
 # Referenced by the moving major tag @v1, never @master (service contract);

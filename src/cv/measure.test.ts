@@ -15,7 +15,7 @@ import {
     pdfPages,
 } from './measure.js'
 
-/** Recorded from the alexExample PDF (IBM Plex Sans) in the tailor-tex image: poppler 25.03, xdvipdfmx 20240305. */
+/** Recorded from the alexExample PDF (IBM Plex Sans) in the tailor-api-tex image: poppler 25.03, xdvipdfmx 20240305. */
 const recorded = (name: string) => readFileSync(new URL(`../../test/fixtures/${name}`, import.meta.url), 'utf8')
 const geometry = templateGeometry(readFileSync(new URL('../../templates/cv.tex', import.meta.url), 'utf8'))
 

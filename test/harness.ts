@@ -120,7 +120,7 @@ export class FakeTools implements ToolRunner {
  * poppler from PATH run.
  */
 export async function startApp(options: { tools?: ToolRunner; env?: Record<string, string> } = {}) {
-    const workDir = await mkdtemp(join(tmpdir(), 'tailor-tex-test-'))
+    const workDir = await mkdtemp(join(tmpdir(), 'tailor-api-tex-test-'))
     Object.assign(process.env, {
         NODE_ENV: 'test',
         LOG_LEVEL: process.env.TEST_LOG_LEVEL ?? 'silent',

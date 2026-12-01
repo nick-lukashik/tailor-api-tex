@@ -1,4 +1,6 @@
-# tailor-tex
+# tailor-api-tex
+
+Named `tailor-tex` until 2026-12 (D-134): the repo, the image and the gitops folder were renamed together.
 
 Internal service of Tailor (a CV per vacancy): turns CV data (`CvDocument` JSON) into a PDF with XeLaTeX in the two-page "Minimal violet" layout, and measures the result with poppler (pages, fill of each page, printed lines of every block). No database, no queue, no user auth: two internal routes behind a service token. Built from [`nest-starter`](https://github.com/nick-lukashik/nest-starter) (`.template-version`); the TeX part is ported from Atelier's `atelier-tex`, which ran in production.
 
@@ -68,7 +70,7 @@ Error body: `{ code, message, details?: { path, message }[], requestId }` with `
 ## How a build runs (`src/cv/cv.service.ts`)
 
 1. `content.tex` from the document (`content.ts`, escaping in `latex.ts`); the layout is `templates/cv.tex`.
-2. A folder `tailor-tex-XXXX` under `TEX_WORK_DIR` (`/tmp`), with `cv.tex`, `content.tex` and `fonts/` linked to `fonts/ibm-plex-sans`. It is removed whatever happens.
+2. A folder `tailor-api-tex-XXXX` under `TEX_WORK_DIR` (`/tmp`), with `cv.tex`, `content.tex` and `fonts/` linked to `fonts/ibm-plex-sans`. It is removed whatever happens.
 3. `xelatex -interaction=nonstopmode -halt-on-error -no-shell-escape`, twice, then `pdfinfo`, `pdffonts`, `pdftotext -bbox-layout` (`measure.ts` parses their output).
 
 Hardening, kept from atelier-tex:
@@ -97,8 +99,8 @@ The 60 s request budget is an exception to the service contract, like the gatewa
 - `test/tex.int.test.ts` runs real XeLaTeX through the app. **It is skipped when `xelatex`, `pdftotext`, `pdfinfo` or `pdffonts` is not on PATH**, which is the case on the org CI runner and on a Mac without TeX Live. To run it, use the image (it has Node and TeX):
 
 ```sh
-docker build -t tailor-tex:local .
-docker run --rm --user 0 -v "$PWD":/src:ro tailor-tex:local bash -c 'mkdir /w && cd /src && tar --exclude=node_modules --exclude=dist --exclude=.git -cf - . | tar -xf - -C /w && cd /w && npm i -g pnpm@12.16.1 && NODE_ENV=development pnpm install --frozen-lockfile && NODE_ENV=test pnpm vitest run'
+docker build -t tailor-api-tex:local .
+docker run --rm --user 0 -v "$PWD":/src:ro tailor-api-tex:local bash -c 'mkdir /w && cd /src && tar --exclude=node_modules --exclude=dist --exclude=.git -cf - . | tar -xf - -C /w && cd /w && npm i -g pnpm@12.16.1 && NODE_ENV=development pnpm install --frozen-lockfile && NODE_ENV=test pnpm vitest run'
 ```
 
 Fixtures are made-up people only (example names, `example.com`), never real CV data.
@@ -106,9 +108,9 @@ Fixtures are made-up people only (example names, `example.com`), never real CV d
 ## Docker
 
 ```sh
-docker build --build-arg APP_VERSION=$(git rev-parse HEAD) -t tailor-tex .
+docker build --build-arg APP_VERSION=$(git rev-parse HEAD) -t tailor-api-tex .
 docker run --rm --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
-  --user 10001:10001 -p 4000:3000 -p 9464:9464 -e INTERNAL_API_TOKEN="$INTERNAL_API_TOKEN" tailor-tex
+  --user 10001:10001 -p 4000:3000 -p 9464:9464 -e INTERNAL_API_TOKEN="$INTERNAL_API_TOKEN" tailor-api-tex
 ```
 
 - Base `node:26.13.0-trixie-slim`. Stages: `deps` → `build` and `prod-deps`; `tex` (TeX Live, poppler, fontconfig, the Plex fonts in `/usr/local/share/fonts` and `fc-cache`; the build fails unless `xelatex -version` and `pdftotext -v` run) → `runtime`. The image is about 1.3 GB, almost all TeX Live.
@@ -125,8 +127,8 @@ docker run --rm --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-pr
 
 The [service runtime contract](https://github.com/nick-lukashik/.github/blob/master/docs/service-contract.md) (kind **api**), with the 60 s request budget above as its exception.
 
-- Image `ghcr.io/nick-lukashik/tailor-tex`, by digest; gitops `apps/tailor-tex/prod/` with `components/service`, `components/api` and `components/internal` (no IngressRoute, no Traefik ingress).
-- ConfigMap `tailor-tex-config`: `LOG_LEVEL`, `TRUST_PROXY_HOPS`, `TEX_CONCURRENCY`, `TEX_QUEUE_MAX`, `TEX_TIMEOUT_MS`. SealedSecret `tailor-tex-secrets`: `INTERNAL_API_TOKEN`, the same value the caller (tailor-api) sends.
+- Image `ghcr.io/nick-lukashik/tailor-api-tex`, by digest; gitops `apps/tailor-api-tex/prod/` with `components/service`, `components/api` and `components/internal` (no IngressRoute, no Traefik ingress).
+- ConfigMap `tailor-api-tex-config`: `LOG_LEVEL`, `TRUST_PROXY_HOPS`, `TEX_CONCURRENCY`, `TEX_QUEUE_MAX`, `TEX_TIMEOUT_MS`. SealedSecret `tailor-api-tex-secrets`: `INTERNAL_API_TOKEN`, the same value the caller (tailor-api) sends.
 - `/tmp` must be a writable `emptyDir` (TeX caches and the build folders take well under 1 MiB). Memory: see "Docker". The 512 MiB limit of `components/api` fits `TEX_CONCURRENCY=2` with little room; 768 MiB leaves room, or keep 512 MiB with `TEX_CONCURRENCY=1`.
 - Callers: pods labelled `nick-lukashik.com/api-client: "true"` (tailor-api).
 

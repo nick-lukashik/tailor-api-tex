@@ -1,5 +1,5 @@
 {
-    "name": "tailor-tex",
+    "name": "tailor-api-tex",
     "version": "0.1.0",
     "private": true,
     "description": "Internal service of Tailor: CV data to PDF with XeLaTeX (Minimal violet template), measured with poppler",
